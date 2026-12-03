@@ -1,0 +1,138 @@
+// Archivo externo vinculado mediante <script src="js/demo.js"></script>
+console.log("Archivo externo js/demo.js cargado correctamente.");
+
+function ejecutarEjemplo(seccion) {
+    const salida = document.getElementById(`resultado-${seccion}`);
+    salida.classList.remove("d-none");
+
+    switch (seccion) {
+        case "integracion":
+            salida.innerHTML = `
+                <strong>Salida en consola y DOM:</strong><br>
+                > Script externo <code>js/demo.js</code> ejecutado con éxito.<br>
+                > Fecha y hora actual del navegador: ${new Date().toLocaleTimeString()}
+            `;
+            console.log("[Sección Previa] Integración verificada.");
+            break;
+
+        case "variables":
+            const curso = "Fundamentos de JS";
+            let estudiantes = 25;
+            estudiantes += 5; // Reasignación válida con let
+            const esActivo = true;
+            let sinValor;
+
+            salida.innerHTML = `
+                <strong>Valores en memoria:</strong><br>
+                • <code>curso</code> (const - String): "${curso}"<br>
+                • <code>estudiantes</code> (let reasignado - Number): ${estudiantes}<br>
+                • <code>esActivo</code> (Boolean): ${esActivo}<br>
+                • <code>sinValor</code> (Undefined): ${sinValor}
+            `;
+            console.log("[1. Variables]", { curso, estudiantes, esActivo, sinValor });
+            break;
+
+        case "aritmeticos":
+            let precioUnitario = 15;
+            let cantidad = 4;
+            let subtotal = precioUnitario * cantidad;
+            let impuesto = subtotal * 0.16;
+            let total = subtotal + impuesto;
+            let residuo = 17 % 5;
+            let potencia = 2 ** 3;
+            let contador = 10;
+            contador++;
+
+            salida.innerHTML = `
+                <strong>Resultados de cálculos:</strong><br>
+                • Subtotal (15 * 4): <strong>$${subtotal}</strong><br>
+                • IVA 16% (60 * 0.16): <strong>$${impuesto.toFixed(2)}</strong><br>
+                • Total a pagar (60 + 9.60): <strong>$${total.toFixed(2)}</strong><br>
+                • Módulo (17 % 5): <strong>${residuo}</strong> | Potencia (2 ** 3): <strong>${potencia}</strong><br>
+                • Incremento (10++): <strong>${contador}</strong>
+            `;
+            console.log("[2. Aritméticos]", { subtotal, impuesto, total, residuo, potencia, contador });
+            break;
+
+        case "logicos":
+            const edad = 20;
+            const tieneEntrada = true;
+            const esVip = false;
+
+            const puedeEntrar = edad >= 18 && tieneEntrada;
+            const accesoEspecial = esVip || edad >= 21;
+            const accesoDenegado = !tieneEntrada;
+
+            salida.innerHTML = `
+                <strong>Evaluación booleana:</strong><br>
+                • <code>edad >= 18 && tieneEntrada</code> (AND): <strong>${puedeEntrar}</strong><br>
+                • <code>esVip || edad >= 21</code> (OR): <strong>${accesoEspecial}</strong><br>
+                • <code>!tieneEntrada</code> (NOT): <strong>${accesoDenegado}</strong>
+            `;
+            console.log("[3. Lógicos]", { puedeEntrar, accesoEspecial, accesoDenegado });
+            break;
+
+        case "condicionales":
+            const nota = 85;
+            let calificacion = "";
+
+            if (nota >= 90) {
+                calificacion = "Excelente (A)";
+            } else if (nota >= 75) {
+                calificacion = "Aprobado con buen desempeño (B)";
+            } else if (nota >= 60) {
+                calificacion = "Aprobado mínimo (C)";
+            } else {
+                calificacion = "Reprobado (F)";
+            }
+
+            salida.innerHTML = `
+                <strong>Evaluación de nota (${nota}/100):</strong><br>
+                • Resultado: <strong>${calificacion}</strong>
+            `;
+            console.log("[4. Condicionales] Nota:", nota, "->", calificacion);
+            break;
+
+        case "switch":
+            const diaNumero = 3;
+            let nombreDia = "";
+
+            switch (diaNumero) {
+                case 1: nombreDia = "Lunes - Inicio de semana"; break;
+                case 2: nombreDia = "Martes - Práctica de código"; break;
+                case 3: nombreDia = "Miércoles - Mitad de semana"; break;
+                case 4: nombreDia = "Jueves - Revisión de proyectos"; break;
+                case 5: nombreDia = "Viernes - Entrega final"; break;
+                default: nombreDia = "Fin de semana";
+            }
+
+            salida.innerHTML = `
+                <strong>Evaluación de <code>diaNumero = ${diaNumero}</code>:</strong><br>
+                • Caso coincidente: <strong>${nombreDia}</strong>
+            `;
+            console.log("[5. Switch] Día:", nombreDia);
+            break;
+
+        case "arrays":
+            const lenguajes = ["HTML", "CSS", "JavaScript"];
+            const primero = lenguajes[0];
+            
+            lenguajes.push("Python"); // Agrega al final
+            const eliminado = lenguajes.pop(); // Elimina el último ("Python")
+            
+            let recorrido = "";
+            lenguajes.forEach((item, index) => {
+                recorrido += `[${index}]: ${item} `;
+            });
+
+            salida.innerHTML = `
+                <strong>Manipulación del Array:</strong><br>
+                • Primer elemento (<code>lenguajes[0]</code>): <strong>${primero}</strong><br>
+                • Longitud actual (<code>.length</code>): <strong>${lenguajes.length}</strong><br>
+                • Elemento agregado con <code>.push()</code> y luego extraído con <code>.pop()</code>: <strong>${eliminado}</strong><br>
+                • Recorrido final: <code>${recorrido}</code>
+            `;
+            console.log("[6. Arrays]", lenguajes);
+            break;
+    }
+}
